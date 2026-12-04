@@ -20,6 +20,7 @@ const supabase = async (path, { method = 'GET', body, headers = {} } = {}) => {
     method,
     headers: {
       apikey: process.env.SUPABASE_SECRET_KEY,
+      authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}`,
       'content-type': 'application/json',
       ...headers,
     },
