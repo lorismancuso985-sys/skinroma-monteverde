@@ -27,6 +27,16 @@
   newsletterBannerClose?.addEventListener('click',()=>closeNewsletterBanner(true));
   qs('.newsletter-banner__link')?.addEventListener('click',()=>closeNewsletterBanner(true));
 
+  /* Keep the newsletter strip from covering the seasonal feature on first load. */
+  const christmasFeature=qs('.christmas-feature');
+  if(christmasFeature && newsletterBanner && 'IntersectionObserver' in window){
+    const christmasObserver=new IntersectionObserver(entries=>{
+      const visible=entries.some(entry=>entry.isIntersecting);
+      newsletterBanner.classList.toggle('is-christmas-visible',visible);
+    },{threshold:0.08});
+    christmasObserver.observe(christmasFeature);
+  }
+
   /* Header state. */
   const header=qs('#header');
   const syncHeader=()=>header?.classList.toggle('scrolled',window.scrollY>24);
