@@ -87,3 +87,121 @@
   .christmas-feature h2{font-size:53px}
   .christmas-feature__eyebrow{font-size:6.5px}
 }
+
+
+/* SKIN ROMA — HOLIDAY CAMPAIGN / EVERGREEN & BURGUNDY */
+.christmas-feature{
+  --x-green:#102b22;
+  --x-green-light:#1b4031;
+  --x-red:#8e2638;
+  --x-red-light:#b44350;
+  --x-gold:#d9bd82;
+  --x-ivory:#fbf5eb;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(142,38,56,.25),transparent 43%),
+    radial-gradient(ellipse at 8% 95%,rgba(217,189,130,.10),transparent 36%),
+    linear-gradient(128deg,#0b211a 0%,#15372a 48%,#10291f 100%);
+  border-top:1px solid rgba(217,189,130,.2);
+  border-bottom:1px solid rgba(217,189,130,.2);
+}
+.christmas-feature:before{
+  inset:14px;
+  border:1px solid rgba(217,189,130,.56);
+  box-shadow:inset 0 0 55px rgba(0,0,0,.13);
+}
+.christmas-feature:after{
+  inset:22px;
+  border:1px solid rgba(251,245,235,.14);
+}
+.christmas-feature__snow{
+  position:absolute;inset:-30% -5%;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,rgba(255,248,232,.9) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 72%,rgba(255,248,232,.8) 50%,transparent 100%),
+    radial-gradient(2px 2px at 49% 35%,rgba(255,248,232,.72) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 68% 82%,rgba(255,248,232,.8) 50%,transparent 100%),
+    radial-gradient(2px 2px at 86% 22%,rgba(255,248,232,.8) 50%,transparent 100%);
+  background-size:190px 230px,230px 270px,170px 210px,250px 290px,210px 240px;
+  animation:skinSnowDrift 24s linear infinite;
+}
+.christmas-feature__content{z-index:2}
+.christmas-feature__eyebrow{color:var(--x-gold)}
+.christmas-feature__eyebrow span{background:linear-gradient(90deg,transparent,var(--x-red-light))}
+.christmas-feature__eyebrow span:last-child{background:linear-gradient(90deg,var(--x-red-light),transparent)}
+.christmas-feature__overline{color:rgba(251,245,235,.78)}
+.christmas-feature h2{color:var(--x-ivory);text-shadow:0 12px 40px rgba(0,0,0,.16)}
+.christmas-feature h2 em{
+  color:#e1c58d;
+  text-shadow:0 0 32px rgba(217,189,130,.12);
+}
+.christmas-feature__cta{
+  position:relative;overflow:hidden;
+  border-color:rgba(217,189,130,.88);
+  background:linear-gradient(110deg,rgba(142,38,56,.18),rgba(142,38,56,.04));
+  box-shadow:0 8px 26px rgba(0,0,0,.12);
+}
+.christmas-feature__cta:before{
+  content:"";position:absolute;inset:0;transform:translateX(-120%);
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.16) 48%,transparent 70%);
+  transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.christmas-feature__cta:hover{
+  background:var(--x-red);border-color:#c16a72;color:#fff;
+  box-shadow:0 10px 28px rgba(142,38,56,.22);
+}
+.christmas-feature__cta:hover:before{transform:translateX(120%)}
+.christmas-feature__cta span{
+  border-color:rgba(217,189,130,.72);
+  color:var(--x-gold);
+}
+.christmas-feature__signature{color:rgba(231,205,157,.9)}
+.christmas-feature__ornament{color:rgba(217,189,130,.72);text-shadow:0 0 24px rgba(217,189,130,.18)}
+.christmas-feature__ornament--left{animation:skinOrnamentFloat 7s ease-in-out infinite}
+.christmas-feature__ornament--right{animation:skinOrnamentTwinkle 5.5s ease-in-out infinite}
+.christmas-feature.is-in-view .christmas-feature__eyebrow,
+.christmas-feature.is-in-view .christmas-feature__overline,
+.christmas-feature.is-in-view h2,
+.christmas-feature.is-in-view .christmas-feature__copy,
+.christmas-feature.is-in-view .christmas-feature__cta,
+.christmas-feature.is-in-view .christmas-feature__signature{
+  animation:skinChristmasReveal .85s cubic-bezier(.2,.75,.2,1) both;
+}
+.christmas-feature.is-in-view .christmas-feature__overline{animation-delay:.08s}
+.christmas-feature.is-in-view h2{animation-delay:.16s}
+.christmas-feature.is-in-view .christmas-feature__copy{animation-delay:.28s}
+.christmas-feature.is-in-view .christmas-feature__cta{animation-delay:.38s}
+.christmas-feature.is-in-view .christmas-feature__signature{animation-delay:.48s}
+@keyframes skinChristmasReveal{
+  from{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes skinSnowDrift{
+  from{transform:translate3d(0,-2%,0)}
+  to{transform:translate3d(0,12%,0)}
+}
+@keyframes skinOrnamentFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(-5deg);opacity:.48}
+  50%{transform:translate3d(0,-9px,0) rotate(5deg);opacity:.9}
+}
+@keyframes skinOrnamentTwinkle{
+  0%,100%{transform:scale(.94) rotate(-7deg);opacity:.55}
+  50%{transform:scale(1.08) rotate(7deg);opacity:1}
+}
+@media(max-width:680px){
+  .christmas-feature{background:
+    radial-gradient(ellipse at 50% 38%,rgba(142,38,56,.22),transparent 48%),
+    linear-gradient(145deg,#0b211a 0%,#15372a 54%,#10291f 100%)}
+  .christmas-feature__snow{opacity:.34}
+  .christmas-feature:before{inset:10px}.christmas-feature:after{inset:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .christmas-feature__snow,.christmas-feature__ornament--left,.christmas-feature__ornament--right{animation:none!important}
+  .christmas-feature.is-in-view .christmas-feature__eyebrow,
+  .christmas-feature.is-in-view .christmas-feature__overline,
+  .christmas-feature.is-in-view h2,
+  .christmas-feature.is-in-view .christmas-feature__copy,
+  .christmas-feature.is-in-view .christmas-feature__cta,
+  .christmas-feature.is-in-view .christmas-feature__signature{animation:none!important;opacity:1;filter:none;transform:none}
+}
