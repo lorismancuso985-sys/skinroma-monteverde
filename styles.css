@@ -821,3 +821,51 @@ video{background:#171412}
   .footer-legal__links{justify-content:flex-start;gap:12px 16px}
   .footer-bottom{flex-wrap:wrap}
 }
+
+
+/* === SKIN ROMA · BURGUNDY ACCENT REFINEMENT · DEC 2026 ===
+   A restrained wine-red accent: warm, elegant and deliberately secondary.
+   Base neutrals, photography and layout remain unchanged. */
+:root{
+  --accent:#8b2635;
+  --accent-soft:#d9a6ad;
+}
+.intro-logo em,
+.brand em,
+.hero h1 em,
+.statement h2 em,
+.feature-copy h2 em,
+.salon-title h2 em,
+.footer-brand em,
+.contact h2 em,
+.display em,
+.newsletter-copy h2 em{
+  color:var(--accent);
+}
+.intro-logo em,
+.brand em,
+.footer-brand em,
+.newsletter-copy h2 em{
+  color:var(--accent-soft);
+}
+.menu-inner nav a:hover{color:var(--accent-soft)}
+.header-book{border-color:var(--accent-soft)}
+.text-link:hover{color:var(--accent)}
+.btn-dark{background:var(--accent);border-color:var(--accent)}
+.btn-dark:hover{background:#701d2a;border-color:#701d2a}
+.btn-outline:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.newsletter-banner__kicker{color:var(--accent-soft)}
+.newsletter-form>button:hover{background:var(--accent-soft);border-color:var(--accent-soft)}
+.newsletter-consent input:focus-visible{outline-color:var(--accent-soft)}
+.product-card-live__cta:hover{color:var(--accent);border-color:var(--accent)}
+.footer-legal__links a:hover,
+.footer-legal__company a:hover{color:var(--accent-soft)}
+::selection{background:rgba(139,38,53,.18);color:#211416}
+
+/* Fine burgundy details in high-visibility moments; no new animation layers. */
+.hero-index button.is-active i:after{background:var(--accent-soft)}
+.intro-rule i{background:var(--accent-soft)}
+.site-header.scrolled .header-book:hover{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){
+  .intro,.site-header:before,.newsletter-banner,.btn{transition:none!important}
+}
