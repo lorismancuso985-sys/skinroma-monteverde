@@ -1,0 +1,46 @@
+/* SKIN ROMA — CHRISTMAS 2026 FEATURE
+   Editorial luxury treatment. No external assets or JavaScript dependencies. */
+.christmas-feature{
+  --x-gold:#d8bd83;--x-cream:#f6f0e5;--x-ink:#172a23;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;min-height:clamp(390px,48vw,570px);
+  margin:0;background:
+    radial-gradient(ellipse at 50% 42%,rgba(213,190,143,.16),transparent 38%),
+    radial-gradient(ellipse at 8% 10%,rgba(255,255,255,.07),transparent 32%),
+    linear-gradient(118deg,#14251f 0%,#20372d 48%,#14251f 100%);
+  color:var(--x-cream);text-align:center;padding:76px 24px 70px;
+}
+.christmas-feature:before,.christmas-feature:after{
+  content:"";position:absolute;inset:18px;pointer-events:none;border:1px solid rgba(216,189,131,.42);z-index:-1
+}
+.christmas-feature:after{inset:25px;border-color:rgba(246,240,229,.13)}
+.christmas-feature__content{position:relative;z-index:2;max-width:760px}
+.christmas-feature__eyebrow{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 36px;color:var(--x-gold);font:600 10px/1.4 Manrope,sans-serif;letter-spacing:.25em}
+.christmas-feature__eyebrow span{width:26px;height:1px;background:var(--x-gold);opacity:.7}
+.christmas-feature__overline{margin:0 0 -7px;color:rgba(246,240,229,.8);font:500 11px/1.5 Manrope,sans-serif;letter-spacing:.42em}
+.christmas-feature h2{margin:0;color:var(--x-cream);font:500 clamp(54px,9vw,108px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em}
+.christmas-feature h2 em{color:var(--x-gold);font-weight:500}
+.christmas-feature__copy{margin:25px auto 29px;color:rgba(246,240,229,.82);font:400 13px/1.9 Manrope,sans-serif;letter-spacing:.015em}
+.christmas-feature__cta{display:inline-flex;align-items:center;gap:20px;min-height:49px;padding:0 23px;border:1px solid var(--x-gold);color:var(--x-cream);text-decoration:none;font:700 9px/1 Manrope,sans-serif;letter-spacing:.13em;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.christmas-feature__cta span{font-size:15px;color:var(--x-gold);transition:transform .25s ease}
+.christmas-feature__cta:hover{background:var(--x-gold);color:var(--x-ink);border-color:var(--x-gold)}
+.christmas-feature__cta:hover span{color:var(--x-ink);transform:translate(3px,-3px)}
+.christmas-feature__signature{display:block;margin-top:24px;color:rgba(216,189,131,.75);font:italic 16px/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.christmas-feature__ornament{position:absolute;z-index:1;color:rgba(216,189,131,.58);font-family:Georgia,serif;pointer-events:none}
+.christmas-feature__ornament--left{left:9%;top:20%;font-size:clamp(35px,5vw,66px)}
+.christmas-feature__ornament--right{right:10%;bottom:18%;font-size:clamp(48px,7vw,88px)}
+@media(max-width:640px){
+ .christmas-feature{min-height:430px;padding:66px 25px 62px}
+ .christmas-feature:before{inset:12px}.christmas-feature:after{inset:18px}
+ .christmas-feature__eyebrow{font-size:8px;letter-spacing:.18em;gap:8px;margin-bottom:32px}
+ .christmas-feature__eyebrow span{width:15px}
+ .christmas-feature__overline{font-size:9px;letter-spacing:.35em}
+ .christmas-feature h2{font-size:clamp(55px,15vw,76px)}
+ .christmas-feature__copy{font-size:11px;line-height:1.85;margin:22px auto 25px}
+ .christmas-feature__cta{font-size:8px;letter-spacing:.09em;gap:12px;padding:0 14px;min-height:46px}
+ .christmas-feature__signature{font-size:15px;margin-top:20px}
+ .christmas-feature__ornament--left{left:8%;top:12%;font-size:29px}
+ .christmas-feature__ornament--right{right:8%;bottom:10%;font-size:42px}
+ .desktop-only{display:none}
+}
+@media(prefers-reduced-motion:reduce){.christmas-feature__cta,.christmas-feature__cta span{transition:none}}
