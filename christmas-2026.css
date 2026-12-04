@@ -205,3 +205,94 @@
   .christmas-feature.is-in-view .christmas-feature__cta,
   .christmas-feature.is-in-view .christmas-feature__signature{animation:none!important;opacity:1;filter:none;transform:none}
 }
+
+
+/* FINAL MOBILE QA PATCH — stronger holiday identity, contrast and clean controls */
+.christmas-feature{
+  --x-red:#8c2638;
+  --x-red-bright:#a93849;
+  --x-green:#102d22;
+  --x-green-mid:#194333;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(140,38,56,.28),transparent 48%),
+    radial-gradient(ellipse at 2% 2%,rgba(140,38,56,.20),transparent 28%),
+    radial-gradient(ellipse at 98% 100%,rgba(140,38,56,.18),transparent 30%),
+    linear-gradient(132deg,#0b2119 0%,#173b2c 52%,#10291f 100%);
+}
+.christmas-feature:before{
+  border:1px solid rgba(217,189,130,.72);
+  box-shadow:inset 0 0 0 5px rgba(140,38,56,.10),inset 0 0 55px rgba(0,0,0,.15);
+}
+.christmas-feature:after{border-color:rgba(251,245,235,.2)}
+.christmas-feature__eyebrow{color:#ead3a3}
+.christmas-feature__eyebrow span,
+.christmas-feature__eyebrow span:last-child{background:linear-gradient(90deg,transparent,#b94b5b)}
+.christmas-feature__overline:after{
+  content:"";display:block;width:34px;height:1px;margin:12px auto 0;
+  background:linear-gradient(90deg,transparent,#a93849,transparent);
+}
+.christmas-feature h2{
+  max-width:100%;
+  text-wrap:balance;
+}
+.christmas-feature__cta{
+  border:1px solid #d9bd82;
+  background:linear-gradient(100deg,rgba(140,38,56,.28),rgba(140,38,56,.08));
+  color:#fff9ef;
+}
+.christmas-feature__cta:hover{background:#8c2638}
+.christmas-feature__arrow{
+  display:inline-grid!important;
+  flex:0 0 23px;
+  width:23px;height:23px;
+  place-items:center;
+  border:1px solid rgba(217,189,130,.78)!important;
+  border-radius:50%;
+  background:transparent!important;
+}
+.christmas-feature__arrow svg{
+  display:block;width:13px;height:13px;
+  fill:none;stroke:currentColor;stroke-width:1.55;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+@media(max-width:680px){
+  .site-header.scrolled{
+    color:#17382b!important;
+    background:rgba(248,244,237,.97);
+  }
+  .site-header.scrolled:before{opacity:1!important;background:rgba(248,244,237,.97)!important}
+  .site-header.scrolled .brand,
+  .site-header.scrolled .lang-switch,
+  .site-header.scrolled .menu-btn{color:#17382b!important}
+  .site-header.scrolled .menu-btn i,
+  .site-header.scrolled .menu-btn i:after{background:#17382b!important}
+  .christmas-feature{
+    padding:48px 19px 42px;
+    min-height:0;
+  }
+  .christmas-feature h2{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-size:clamp(48px,13.2vw,58px);
+    line-height:.82;
+    letter-spacing:-.055em;
+    gap:4px;
+    white-space:normal;
+  }
+  .christmas-feature h2 em{display:block;font-size:.94em}
+  .christmas-feature__copy{max-width:330px;font-size:11px;line-height:1.72}
+  .christmas-feature__cta{
+    width:min(100%,310px);
+    min-height:50px;
+    justify-content:center;
+    gap:13px;
+    font-size:8px;
+    letter-spacing:.105em;
+  }
+}
+@media(max-width:380px){
+  .christmas-feature h2{font-size:47px}
+  .christmas-feature__eyebrow{letter-spacing:.16em}
+  .christmas-feature__cta{font-size:7.4px}
+}
