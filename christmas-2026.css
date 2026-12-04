@@ -296,3 +296,132 @@
   .christmas-feature__eyebrow{letter-spacing:.16em}
   .christmas-feature__cta{font-size:7.4px}
 }
+
+
+/* SKIN ROMA — COMPACT EDITORIAL HOLIDAY CAMPAIGN */
+.christmas-feature{
+  min-height:0;
+  height:auto;
+  padding:clamp(72px,8vw,104px) 28px 48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(151,42,59,.18),transparent 46%),
+    linear-gradient(118deg,#0b2119 0%,#15372a 52%,#10271f 100%);
+}
+.christmas-feature:before{inset:12px;border:1px solid rgba(217,189,130,.62);box-shadow:none}
+.christmas-feature:after{inset:18px;border:1px solid rgba(251,245,235,.12)}
+.christmas-feature__snow{opacity:.16;animation:skinSnowDrift 38s linear infinite}
+.christmas-feature__ornament{display:none!important}
+.christmas-feature__content{width:100%;max-width:760px}
+.christmas-feature__eyebrow{
+  margin:0 0 15px;
+  gap:10px;
+  font-size:8px;
+  letter-spacing:.25em;
+  color:#e4c995;
+}
+.christmas-feature__eyebrow span{width:18px}
+.christmas-feature__overline{
+  margin:0 0 0;
+  font-size:8px;
+  letter-spacing:.38em;
+  color:rgba(251,245,235,.7);
+}
+.christmas-feature__overline:after{display:none}
+.christmas-feature h2{
+  margin:3px 0 0;
+  font-size:clamp(54px,7vw,82px);
+  line-height:.92;
+  letter-spacing:-.06em;
+}
+.christmas-feature__copy{
+  max-width:460px;
+  margin:14px auto 18px;
+  font-size:11px;
+  line-height:1.65;
+  color:rgba(251,245,235,.78);
+}
+.christmas-feature__cta{
+  min-height:43px;
+  padding:0 18px;
+  gap:16px;
+  font-size:8px;
+  letter-spacing:.13em;
+  border-color:rgba(217,189,130,.8);
+  background:rgba(140,38,56,.15);
+}
+.christmas-feature__arrow{width:20px;height:20px;flex-basis:20px}
+.christmas-feature__arrow svg{width:11px;height:11px}
+.christmas-feature__signature{margin-top:13px;font-size:13px;opacity:.78}
+.christmas-feature.is-in-view h2{
+  position:relative;
+  animation:skinTitleSoftReveal 1.15s cubic-bezier(.2,.7,.2,1) both;
+}
+.christmas-feature.is-in-view h2:after{
+  content:"";
+  position:absolute;inset:-8% -4%;
+  pointer-events:none;
+  background:linear-gradient(108deg,transparent 35%,rgba(255,244,215,.28) 49%,transparent 62%);
+  transform:translateX(-130%);
+  animation:skinTitleGleam 1.5s .55s ease-out both;
+}
+@keyframes skinTitleSoftReveal{
+  from{opacity:0;transform:translate3d(0,12px,0);filter:blur(3px)}
+  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes skinTitleGleam{
+  to{transform:translateX(130%)}
+}
+@media(max-width:680px){
+  .christmas-feature{
+    min-height:0;
+    padding:83px 22px 35px;
+  }
+  .christmas-feature:before{inset:9px}
+  .christmas-feature:after{inset:14px}
+  .christmas-feature__eyebrow{
+    margin-bottom:13px;
+    gap:8px;
+    font-size:7px;
+    letter-spacing:.19em;
+  }
+  .christmas-feature__eyebrow span{width:13px}
+  .christmas-feature__overline{font-size:7px;letter-spacing:.34em}
+  .christmas-feature h2{
+    display:block;
+    white-space:nowrap;
+    font-size:clamp(42px,11.8vw,52px);
+    line-height:1;
+    letter-spacing:-.065em;
+  }
+  .christmas-feature h2 em{font-size:1em}
+  .christmas-feature__copy{
+    max-width:330px;
+    margin:13px auto 16px;
+    font-size:10px;
+    line-height:1.58;
+  }
+  .christmas-feature__cta{
+    width:min(100%,285px);
+    min-height:42px;
+    justify-content:center;
+    gap:12px;
+    padding:0 10px;
+    font-size:7.5px;
+    letter-spacing:.105em;
+  }
+  .christmas-feature__signature{margin-top:11px;font-size:12px}
+  .christmas-feature__snow{opacity:.12}
+}
+@media(max-width:360px){
+  .christmas-feature{padding-left:17px;padding-right:17px}
+  .christmas-feature h2{font-size:40px}
+  .christmas-feature__eyebrow{font-size:6.4px;letter-spacing:.15em}
+}
+@media(prefers-reduced-motion:reduce){
+  .christmas-feature__snow{animation:none}
+  .christmas-feature.is-in-view h2,
+  .christmas-feature.is-in-view h2:after{animation:none;filter:none;opacity:1;transform:none}
+}
