@@ -27,6 +27,8 @@
   newsletterBannerClose?.addEventListener('click',()=>closeNewsletterBanner(true));
   qs('.newsletter-banner__link')?.addEventListener('click',()=>closeNewsletterBanner(true));
 
+  /* Keep the newsletter strip from covering the seasonal feature on first load. */
+  const christmasFeature=qs('.christmas-feature');
   /* Editorial entrance animation: play once when the seasonal feature enters view. */
   if(christmasFeature && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     const christmasRevealObserver=new IntersectionObserver(entries=>{
@@ -40,8 +42,6 @@
     christmasRevealObserver.observe(christmasFeature);
   }
 
-  /* Keep the newsletter strip from covering the seasonal feature on first load. */
-  const christmasFeature=qs('.christmas-feature');
   if(christmasFeature && newsletterBanner && 'IntersectionObserver' in window){
     const christmasObserver=new IntersectionObserver(entries=>{
       const visible=entries.some(entry=>entry.isIntersecting);
