@@ -7,10 +7,27 @@
   const ui=pageEN?{openMenu:'Open menu',closeMenu:'Close menu',pauseShow:'Pause slideshow',resumeShow:'Resume slideshow',pause:'PAUSE',play:'PLAY',playBeauty:'Play Beauty video',pauseBeauty:'Pause Beauty video'}:{openMenu:'Apri menu',closeMenu:'Chiudi menu',pauseShow:'Metti in pausa lo slideshow',resumeShow:'Riprendi lo slideshow',pause:'PAUSA',play:'PLAY',playBeauty:'Avvia video Beauty',pauseBeauty:'Metti in pausa video Beauty'};
 
 
-  /* Intro: never trap the page, including bfcache restores. */
+  /* Christmas opening: once per tab, skippable, with a hard timeout and reduced-motion support. */
   const intro=qs('#intro');
-  const hideIntro=()=>intro?.classList.add('hide');
-  if(reduced) hideIntro(); else window.setTimeout(hideIntro,1250);
+  const introSkip=qs('#introSkip');
+  let introTimer=0;
+  let introSeen=false;
+  try{introSeen=sessionStorage.getItem('skinroma-christmas-intro-seen')==='1'}catch{}
+  const hideIntro=()=>{
+    if(!intro)return;
+    intro.classList.add('hide');
+    if(introTimer)window.clearTimeout(introTimer);
+    introSkip?.removeEventListener('click',hideIntro);
+    window.setTimeout(()=>{intro?.setAttribute('hidden','')},950);
+  };
+  if(intro){
+    if(reduced||introSeen){intro.classList.add('hide');intro.setAttribute('hidden','')}
+    else{
+      try{sessionStorage.setItem('skinroma-christmas-intro-seen','1')}catch{}
+      introSkip?.addEventListener('click',hideIntro);
+      introTimer=window.setTimeout(hideIntro,3600);
+    }
+  }
   window.addEventListener('pageshow',e=>{if(e.persisted)hideIntro()});
 
   /* Newsletter top banner: visible on fresh visits, dismissible for the current tab/session. */
