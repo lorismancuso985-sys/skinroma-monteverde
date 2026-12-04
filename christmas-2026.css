@@ -44,3 +44,46 @@
  .desktop-only{display:none}
 }
 @media(prefers-reduced-motion:reduce){.christmas-feature__cta,.christmas-feature__cta span{transition:none}}
+
+
+/* CHRISTMAS FEATURE — refined mobile-first editorial composition */
+.christmas-feature{
+  --x-gold:#d7bd88;--x-cream:#f7f2e9;--x-ink:#14231d;
+  min-height:0;
+  padding:clamp(54px,7vw,88px) 28px clamp(48px,6vw,72px);
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(211,185,132,.13),transparent 42%),
+    radial-gradient(ellipse at 0% 100%,rgba(255,255,255,.045),transparent 42%),
+    linear-gradient(125deg,#101f19 0%,#1d352a 48%,#11221b 100%);
+}
+.christmas-feature:before{inset:15px;border-color:rgba(215,189,136,.48)}
+.christmas-feature:after{inset:22px;border-color:rgba(247,242,233,.12)}
+.christmas-feature__content{max-width:690px}
+.christmas-feature__eyebrow{margin-bottom:23px;font-size:9px;letter-spacing:.28em}
+.christmas-feature__overline{margin:0 0 2px;font-size:10px;letter-spacing:.48em;color:rgba(247,242,233,.66)}
+.christmas-feature h2{font-size:clamp(58px,8.5vw,100px);line-height:.9;letter-spacing:-.055em}
+.christmas-feature__copy{max-width:510px;margin:22px auto 25px;font-size:12px;line-height:1.8;color:rgba(247,242,233,.76)}
+.christmas-feature__cta{min-height:50px;padding:0 22px;gap:22px;background:rgba(255,255,255,.025);font-size:9px;letter-spacing:.15em}
+.christmas-feature__cta span{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid rgba(215,189,136,.62);border-radius:50%;font:400 14px/1 Arial,sans-serif}
+.christmas-feature__signature{margin-top:19px;font-size:15px;letter-spacing:.06em}
+.christmas-feature__ornament--left{left:8%;top:18%;opacity:.55}
+.christmas-feature__ornament--right{right:8%;bottom:16%;opacity:.62}
+.newsletter-banner.is-christmas-visible{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-12px)}
+@media(max-width:680px){
+  .christmas-feature{padding:49px 22px 43px}
+  .christmas-feature:before{inset:10px}.christmas-feature:after{inset:16px}
+  .christmas-feature__eyebrow{font-size:7px;letter-spacing:.2em;gap:7px;margin-bottom:23px}
+  .christmas-feature__eyebrow span{width:13px}
+  .christmas-feature__overline{font-size:8px;letter-spacing:.38em;margin-bottom:4px}
+  .christmas-feature h2{font-size:clamp(54px,14.4vw,78px);line-height:.91}
+  .christmas-feature__copy{max-width:340px;margin:19px auto 22px;font-size:11px;line-height:1.72}
+  .christmas-feature__cta{width:min(100%,310px);min-height:48px;justify-content:center;gap:13px;padding:0 10px;font-size:8px;letter-spacing:.11em}
+  .christmas-feature__signature{margin-top:17px;font-size:14px}
+  .christmas-feature__ornament--left{left:7%;top:12%;font-size:23px}
+  .christmas-feature__ornament--right{right:7%;bottom:9%;font-size:34px}
+}
+@media(max-width:380px){
+  .christmas-feature{padding:45px 18px 40px}
+  .christmas-feature h2{font-size:53px}
+  .christmas-feature__eyebrow{font-size:6.5px}
+}
