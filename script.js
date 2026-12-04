@@ -27,6 +27,19 @@
   newsletterBannerClose?.addEventListener('click',()=>closeNewsletterBanner(true));
   qs('.newsletter-banner__link')?.addEventListener('click',()=>closeNewsletterBanner(true));
 
+  /* Editorial entrance animation: play once when the seasonal feature enters view. */
+  if(christmasFeature && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const christmasRevealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          christmasFeature.classList.add('is-in-view');
+          christmasRevealObserver.unobserve(christmasFeature);
+        }
+      });
+    },{threshold:0.22});
+    christmasRevealObserver.observe(christmasFeature);
+  }
+
   /* Keep the newsletter strip from covering the seasonal feature on first load. */
   const christmasFeature=qs('.christmas-feature');
   if(christmasFeature && newsletterBanner && 'IntersectionObserver' in window){
