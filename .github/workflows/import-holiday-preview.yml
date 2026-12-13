@@ -1,0 +1,47 @@
+name: Import verified Skin Roma holiday archive
+on:
+  push:
+    branches:
+      - natale-2026-preview
+    paths:
+      - 'SKIN-ROMA-MUSA-HOLIDAY-2026*.zip'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and extract exact approved archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile, stat
+          root = pathlib.Path.cwd()
+          files = list(root.glob("SKIN-ROMA-MUSA-HOLIDAY-2026*.zip"))
+          assert len(files) == 1, "Expected exactly one holiday archive"
+          archive = files[0]
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "d96593e8be4bb6c2e2532b458b5af3ea414440aecc2bd1e014b65399136854c7", "Archive differs from reviewed version"
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not any(x in (".git", ".github", ".env") for x in p.parts)
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+              assert z.testzip() is None
+              z.extractall(root)
+          archive.unlink()
+          PY
+      - name: Validate build and JavaScript syntax
+        run: |
+          npm run build
+          for f in *.js netlify/functions/*.js; do node --check "$f"; done
+      - name: Commit imported files to preview branch only
+        run: |
+          test "$(git branch --show-current)" = "natale-2026-preview"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import verified Skin Roma Holiday 2026 archive"
+          git push origin HEAD:refs/heads/natale-2026-preview
