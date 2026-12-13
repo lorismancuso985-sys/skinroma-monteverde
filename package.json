@@ -1,0 +1,8 @@
+{
+  "name": "skin-roma-site",
+  "private": true,
+  "version": "2026.12.11",
+  "scripts": {
+    "build": "node -e \"console.log('Skin Roma static site + Netlify Functions ready')\""
+  }
+}

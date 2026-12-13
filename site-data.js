@@ -1,97 +1,12 @@
 (() => {
   'use strict';
   const qs=(s,c=document)=>c.querySelector(s);
-  const escapeHtml=(v='')=>String(v).replace(/[&<>'\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[m]));
+  const escapeHtml=(v='')=>String(v).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));
   const lang=document.documentElement.lang==='en'?'en':'it';
   const text=lang==='en'?{
     sending:'Sending…',ok:'Subscription received. Welcome to the Skin world.',error:'Something went wrong. Please try again.',invalid:'Please check the information entered.',cta:'Ask availability'
   }:{
     sending:'Invio in corso…',ok:'Iscrizione ricevuta. Benvenuti nel mondo Skin.',error:'Qualcosa non ha funzionato. Riprova tra poco.',invalid:'Controlla i dati inseriti.',cta:'Chiedi disponibilità'
-  };
-
-  const reviewScore=qs('.reviews-score');
-  if(reviewScore){
-    const value=qs('strong',reviewScore);
-    if(value)value.innerHTML='4,<span style="font-size:.62em;line-height:1;vertical-align:.28em;display:inline-block;margin-left:.015em">9</span>';
-    reviewScore.setAttribute('aria-label',lang==='en'?'4.9 out of 5 on Treatwell, over 980 verified reviews':'Valutazione 4,9 su 5 su Treatwell, oltre 980 recensioni verificate');
-  }
-
-  const contactEmail='info@skinroma.it';
-  const menuMeta=qs('.menu-meta');
-  if(menuMeta&&!menuMeta.querySelector(`a[href="mailto:${contactEmail}"]`)){
-    const link=document.createElement('a');
-    link.href=`mailto:${contactEmail}`;
-    link.textContent=contactEmail;
-    menuMeta.appendChild(link);
-  }
-  const contactButtons=qs('.contact-buttons');
-  if(contactButtons&&!contactButtons.querySelector(`a[href="mailto:${contactEmail}"]`)){
-    const link=document.createElement('a');
-    link.href=`mailto:${contactEmail}`;
-    link.className='btn btn-outline';
-    link.textContent=contactEmail;
-    contactButtons.appendChild(link);
-  }
-
-  const productGallery=qs('.product-gallery');
-  if(productGallery){
-    const duplicatedCard=[...productGallery.querySelectorAll('figure')].find(card=>card.querySelector('img[src$="product_farmaca_wall.webp"]'));
-    if(duplicatedCard)duplicatedCard.remove();
-  }
-
-  const ghdBrand=[...document.querySelectorAll('.partner-logos span')].find(el=>el.textContent.trim().toLowerCase()==='ghd');
-  if(ghdBrand)ghdBrand.textContent='GHD';
-
-  const menuTypeStyle=document.createElement('style');
-  menuTypeStyle.textContent='@media(max-width:680px){.menu-inner{padding-top:96px}.menu-inner nav a{font-size:2.72rem!important;line-height:.96!important;padding:4px 0!important;gap:17px!important}.menu-inner nav span{font-size:.5rem!important}}';
-  document.head.appendChild(menuTypeStyle);
-
-  /* Legal footer is now rendered directly in index.html/en.html.
-     Keep site-data focused on dynamic content only to avoid duplicate legal blocks. */
-
-  const bindProductsLink=link=>{
-    if(!link||link.dataset.productsBound==='1')return;
-    link.dataset.productsBound='1';
-    link.addEventListener('click',e=>{
-      const target=qs('#shop');
-      if(!target)return;
-      e.preventDefault();
-      target.hidden=false;
-      const menuBtn=qs('#menuBtn');
-      if(document.body.classList.contains('menu-open'))menuBtn?.click();
-      window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
-        target.scrollIntoView({behavior:'smooth',block:'start'});
-        try{history.replaceState(null,'','#shop')}catch{}
-      }));
-    });
-  };
-
-  const exposeProductsNav=()=>{
-    const menuNav=qs('.menu-inner nav');
-    let menuLink=menuNav?.querySelector('a[href="#shop"]')||null;
-    if(menuNav&&!menuLink){
-      menuLink=document.createElement('a');
-      menuLink.href='#shop';
-      menuLink.innerHTML=`<span></span>${lang==='en'?'Products':'Prodotti'}`;
-      const before=menuNav.querySelector('a[href="#recensioni"],a[href="#reviews"]');
-      if(before)menuNav.insertBefore(menuLink,before); else menuNav.appendChild(menuLink);
-      [...menuNav.querySelectorAll('a')].forEach((item,i)=>{
-        const n=item.querySelector('span');
-        if(n)n.textContent=String(i+1).padStart(2,'0');
-      });
-    }
-    bindProductsLink(menuLink);
-
-    const footerNav=qs('.footer nav');
-    let footerLink=footerNav?.querySelector('a[href="#shop"]')||null;
-    if(footerNav&&!footerLink){
-      footerLink=document.createElement('a');
-      footerLink.href='#shop';
-      footerLink.textContent=lang==='en'?'Products':'Prodotti';
-      const before=footerNav.querySelector('a[href="#recensioni"],a[href="#reviews"]');
-      if(before)footerNav.insertBefore(footerLink,before); else footerNav.appendChild(footerLink);
-    }
-    bindProductsLink(footerLink);
   };
 
   const form=qs('form[data-newsletter-enhanced="true"]');
@@ -130,6 +45,7 @@
   }
 
   const section=qs('.products-showcase'), grid=qs('[data-products-grid]');
+  const productNavLinks=[...document.querySelectorAll('[data-products-nav]')];
   if(section&&grid){
     fetch('/.netlify/functions/products',{headers:{accept:'application/json'}})
       .then(r=>r.ok?r.json():Promise.reject(new Error(`HTTP ${r.status}`)))
@@ -145,8 +61,8 @@
           return `<article class="product-card-live"><div class="product-card-live__media"><img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(title||'Prodotto Skin Roma')}" loading="lazy" decoding="async"></div><div class="product-card-live__body"><div class="product-card-live__meta"><h3>${escapeHtml(title)}</h3>${price?`<span class="product-card-live__price">${price}</span>`:''}</div>${p.description?`<p>${escapeHtml(p.description)}</p>`:''}<a class="product-card-live__cta" href="${wa}" target="_blank" rel="noopener noreferrer">${text.cta}<span aria-hidden="true">↗</span></a></div></article>`;
         }).join('');
         if(!grid.children.length)return;
+        productNavLinks.forEach(link=>link.setAttribute('href','#shop'));
         section.hidden=false;
-        exposeProductsNav();
         const head=qs('.products-showcase__head',section);
         if(head)head.classList.add('in');
       })

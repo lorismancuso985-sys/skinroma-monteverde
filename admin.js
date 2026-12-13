@@ -4,19 +4,8 @@
   let subscribers=[],products=[],editingImage='';
   const esc=(v='')=>String(v).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));
   const clearSensitive=()=>{subscribers=[];products=[];$('#subscribersList').innerHTML='';$('#productsList').innerHTML='';$('#subscriberCount').textContent='—';$('#productCount').textContent='—'};
-  const showLogin=()=>{
-  $('#loginView').hidden=false;
-  $('#dashboard').hidden=true;
-  $('#loginView').style.display='grid';
-  $('#dashboard').style.display='none';
-};
-
-const showDash=()=>{
-  $('#loginView').hidden=true;
-  $('#dashboard').hidden=false;
-  $('#loginView').style.display='none';
-  $('#dashboard').style.display='block';
-};
+  const showLogin=()=>{$('#loginView').hidden=false;$('#dashboard').hidden=true;$('#loginView').style.display='grid';$('#dashboard').style.display='none'};
+  const showDash=()=>{$('#loginView').hidden=true;$('#dashboard').hidden=false;$('#loginView').style.display='none';$('#dashboard').style.display='block'};
   const expireSession=()=>{clearSensitive();showLogin();$('#loginStatus').textContent='Sessione scaduta. Accedi di nuovo.'};
   const api=async(path,options={})=>{
     const res=await fetch(`/.netlify/functions/${path}`,{credentials:'same-origin',...options,headers:{'content-type':'application/json','accept':'application/json',...(options.headers||{})}});
@@ -66,7 +55,7 @@ const showDash=()=>{
     const safe=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s=`'${s}`;return `"${s.replace(/"/g,'""')}"`};
     const csv=[cols.map(safe).join(','),...subscribers.map(s=>[s.first_name,s.last_name,s.email,s.phone,s.language,s.created_at].map(safe).join(','))].join('\r\n');
     const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download=`skinroma-iscritti-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),0);
+    const a=document.createElement('a');a.href=url;a.download=`skinroma-iscritti-${new Date().toISOString().slice(0,10)}.csv`;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},5000);
   });
 
   function renderProducts(){

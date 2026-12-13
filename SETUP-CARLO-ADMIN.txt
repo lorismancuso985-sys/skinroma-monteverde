@@ -58,3 +58,11 @@ https://skinroma.it/gestione
 
 IMPORTANTE SUL DEPLOY
 Il pannello usa Netlify Functions. Dopo il deploy, controlla in Netlify > Functions che siano presenti le funzioni elencate sopra. Se non compaiono, il solo caricamento dei file statici non e' sufficiente: usa un deploy del progetto che processi le Functions (Git/Netlify build oppure Netlify CLI/API).
+
+V3 ROUTE ROBUSTA
+Se l'alias pulito /gestione non viene applicato dal deploy, questa versione contiene anche la pagina fisica:
+- /gestione/
+- /gestione.html
+- /admin.html
+- /admin/
+Tutte puntano allo stesso pannello e sono noindex/no-cache.

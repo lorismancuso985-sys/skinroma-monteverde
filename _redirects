@@ -6,3 +6,8 @@
 /netlify.toml               /404.html  404!
 /admin                      /admin.html 200
 /gestione                   /admin.html 200
+/netlify/*                  /404.html  404!
+/gestione/                  /gestione/index.html 200
+/admin/                     /admin/index.html 200
+/UPDATE-PRODOTTI-16-09-2026.txt /404.html 404!
+/package.json /404.html 404!

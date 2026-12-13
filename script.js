@@ -10,7 +10,7 @@
   /* Intro: never trap the page, including bfcache restores. */
   const intro=qs('#intro');
   const hideIntro=()=>intro?.classList.add('hide');
-  if(reduced) hideIntro(); else window.setTimeout(hideIntro,1250);
+  if(reduced) hideIntro(); else window.setTimeout(hideIntro,1050);
   window.addEventListener('pageshow',e=>{if(e.persisted)hideIntro()});
 
   /* Newsletter top banner: visible on fresh visits, dismissible for the current tab/session. */
@@ -55,10 +55,7 @@
     }
   };
   menuBtn?.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
-  menuPanel?.addEventListener('click',e=>{
-    const link=e.target instanceof Element?e.target.closest('a[href]'):null;
-    if(link&&menuPanel.contains(link))setMenu(false);
-  });
+  qsa('.menu-panel a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
   /* Reveal progressively, with a deterministic fallback. */
   const revealEls=qsa('.reveal');
@@ -77,7 +74,7 @@
   const slides=qsa('.hero-slide');
   const dots=qsa('.hero-index button');
   const pauseBtn=qs('.hero-pause');
-  let slide=0,timer=null,userPaused=false;
+  let slide=0,timer=null,userPaused=false,heroVisible=true;
   const showSlide=(i)=>{
     if(!slides.length)return;
     slide=(i+slides.length)%slides.length;
@@ -93,7 +90,7 @@
   const stopHero=()=>{if(timer){clearInterval(timer);timer=null}};
   const startHero=()=>{
     stopHero();
-    if(!reduced&&!userPaused&&!document.hidden&&slides.length>1)timer=setInterval(()=>showSlide(slide+1),5500);
+    if(!reduced&&!userPaused&&!document.hidden&&heroVisible&&slides.length>1)timer=setInterval(()=>showSlide(slide+1),5500);
   };
   dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);startHero()}));
   pauseBtn?.addEventListener('click',()=>{
@@ -104,6 +101,7 @@
     userPaused?stopHero():startHero();
   });
   showSlide(0);startHero();
+  if(hero && 'IntersectionObserver' in window){new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;heroVisible?startHero():stopHero()},{threshold:.05}).observe(hero);}
   document.addEventListener('visibilitychange',()=>document.hidden?stopHero():startHero());
 
   /* Defer process videos until they are actually visible. */
@@ -181,7 +179,7 @@
   function closeLightbox(){
     if(!lightbox)return;
     lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');
-    if(lbImg)lbImg.src='';
+    if(lbImg)lbImg.removeAttribute('src');
     if(lightboxReturnFocus instanceof HTMLElement)lightboxReturnFocus.focus({preventScroll:true});
   }
   const shiftLightbox=dir=>{lightboxIndex=(lightboxIndex+dir+resultCards.length)%resultCards.length;renderLightbox()};
@@ -204,7 +202,8 @@
     newsletterBanner?.classList.toggle('is-section-hidden',active);
   };
   syncNewsletterUi();
-  window.addEventListener('scroll',syncNewsletterUi,{passive:true});
+  let newsletterRaf=0;
+  window.addEventListener('scroll',()=>{if(!newsletterRaf)newsletterRaf=requestAnimationFrame(()=>{newsletterRaf=0;syncNewsletterUi()})},{passive:true});
   window.addEventListener('resize',syncNewsletterUi,{passive:true});
   window.addEventListener('pageshow',syncNewsletterUi);
   qsa('.newsletter-field input').forEach(input=>{
